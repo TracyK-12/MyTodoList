@@ -8,7 +8,6 @@ const EditTodoForm = ({ task, editValue, editComplete }) => {
   const handlesubmit = e => {
     e.preventDefault();
     editValue(task.id, value);
-    editComplete(task.id);
   }
   
   return (
@@ -26,7 +25,9 @@ const EditTodoForm = ({ task, editValue, editComplete }) => {
       <button 
         className='edit-cancel' 
         type='button'
-        onClick={() => editComplete(task.id)}
+        onClick={() => {
+          setValue(task.text);
+        }}
       >
         <FontAwesomeIcon icon={faTimes} />
       </button>

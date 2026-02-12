@@ -7,8 +7,10 @@ export const TodoForm = ({onAddTodo}) => {
   
   const handlesubmit = e => {
     e.preventDefault();
-    onAddTodo(value);
-    setValue('');
+    if (value.trim() !== '') {
+      onAddTodo(value);
+      setValue('');
+    }
   }
   
   return (
@@ -17,7 +19,7 @@ export const TodoForm = ({onAddTodo}) => {
         type="text" 
         className='todo-input' 
         placeholder='Ajouter une nouvelle tâche...'
-        value={value}
+        value={value || ''}
         onChange={(e) => setValue(e.target.value)}
       />
       <button className='todo-button' type='submit'>

@@ -29,11 +29,11 @@ export const TodoWrapper = () => {
   
   const editValue = (id, value) => {
     setTodos(todos.map(todo => 
-      todo.id === id ? {...todo, text: value} : todo
+      todo.id === id ? {...todo, text: value, isEditing: false} : todo
     ));
   }
   
-  const editComplete = id => {
+  const editComplete = (id) => {
     setTodos(todos.map(todo => 
       todo.id === id ? {...todo, isEditing: false} : todo
     ));
